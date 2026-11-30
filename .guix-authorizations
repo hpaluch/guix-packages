@@ -1,0 +1,8 @@
+;; ‘.guix-authorizations’ file for https://github.com/hpaluch/guix-packages project.
+;; from: https://guix.gnu.org/en/blog/2024/authenticate-your-git-checkouts/
+
+(authorizations
+ (version 0)               ;current file format version
+ ;; note: it is "pub" key from command gpg --fingerprint email@domain
+ (("2384 EED6 1C4C DE48 720F  4695 C7CF EA9D 8AFB E946"
+   (name "hpaluch"))))
