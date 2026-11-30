@@ -5,24 +5,22 @@ Here are my experimental Guix packages. Currently these are available:
 - `clockres` - simple tool to report available clock resolutions (CMake build system)
 - `procps-top-normal` - traditional `top` command - without crazy colors and/or trees
 
-Note: this channels is not yet signed so you have to
-do following trickery to use it:
-
-Clone this repo using:
-```shell
-mkdir -p ~/projects
-cd  ~/projects
-git clone https://github.com/hpaluch/guix-packages.git
-```
+Note: this channels is now signed with my public PGP key, that you can found
+on https://github.com/hpaluch.gpg
 
 Now create file `~/.config/guix/channels.scm` with contents:
 ```scheme
+;; Henryk Paluch's personal Guix packages from: https://github.com/hpaluch
 ;; from: https://guix.gnu.org/cookbook/en/html_node/Channels.html
 (append (list (channel
-	       (name 'my-channel)
-	       (url (string-append "file://" (getenv "HOME")
-		     "/projects/guix-packages"))))
- %default-channels)
+                (name 'hpaluch-channel)
+                (url "https://github.com/hpaluch/guix-packages.git")
+                (introduction
+                 (make-channel-introduction
+                  "73f3f771199ba8ee3605491d7b8b5d42c17527a7"
+                  (openpgp-fingerprint
+                   "2384 EED6 1C4C DE48 720F  4695 C7CF EA9D 8AFB E946")))))
+        %default-channels)
 ```
 
 Run:
